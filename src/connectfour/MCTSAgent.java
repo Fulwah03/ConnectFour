@@ -18,8 +18,7 @@ public class MCTSAgent{
     private final Random random = new Random();
     private static final double EXPLORATION = Math.sqrt(2);
 
-    // Constructor
-    public MCTSAgentt(int aiPlayer) {
+    public MCTSAgent(int aiPlayer) {
 
         if (aiPlayer != GameEngine.YELLOW && aiPlayer != GameEngine.RED) {
             throw new IllegalArgumentException("Invalid AI player");
@@ -33,7 +32,6 @@ public class MCTSAgent{
         }
     }
 
-    // Node class
     private static class Node {
 
         int[][] board;
@@ -58,7 +56,6 @@ public class MCTSAgent{
         }
     }
 
-    // Copy board
     private static int[][] copyBoard(int[][] board) {
 
         int[][] copy = new int[GameEngine.ROWS][GameEngine.COLS];
@@ -85,7 +82,6 @@ private void validateBoard(int[][] board) {
             if (cell != GameEngine.EMPTY && cell != GameEngine.YELLOW && cell != GameEngine.RED) {
                 throw new IllegalArgumentException("Invalid board cell");
             }
-            // Check gravity rule
             if (cell != GameEngine.EMPTY && row < GameEngine.ROWS - 1) {
                 if (board[row + 1][col] == GameEngine.EMPTY) {
                     throw new IllegalArgumentException("Invalid board: floating piece");
@@ -110,12 +106,9 @@ private void validateBoard(int[][] board) {
 
     // Select best child using UCT
     private Node selectBestChild(Node node) {
-
         Node bestChild = null;
         double bestScore;
-
         boolean maximizing = (node.nextPlayer == aiPlayer);
-
         if (maximizing) {
             bestScore = Double.NEGATIVE_INFINITY;
         } else {
@@ -123,9 +116,7 @@ private void validateBoard(int[][] board) {
         }
 
         for (Node child : node.children) {
-
             double score;
-
             if (child.visits == 0) {
                 if (maximizing) {
                     score = Double.POSITIVE_INFINITY;
@@ -134,9 +125,7 @@ private void validateBoard(int[][] board) {
                 }
 
             } else {
-
                 double winRate = child.winScore / child.visits;
-
                 double exploration = EXPLORATION * Math.sqrt(Math.log(node.visits) / child.visits);
 
                 if (maximizing) {
@@ -156,10 +145,8 @@ private void validateBoard(int[][] board) {
                 bestChild = child;
             }
         }
-
         return bestChild;
     }
-
     // Expansion
     private Node expandNode(Node node) {
 
