@@ -233,7 +233,7 @@ private void validateBoard(int[][] board) {
             node = node.parent;
         }
     }
-    // Get best move
+    // best move
     public int getBestMove(int[][] board, int simulations) {
         validateBoard(board);
         if (simulations <= 0) {
