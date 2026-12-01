@@ -18,7 +18,12 @@ public class AlphaBetaAgent {
     public AlphaBetaAgent(int maxDepth, int aiPlayer) {
         this.maxDepth = maxDepth;
         this.aiPlayer = aiPlayer;
-        this.opponentPlayer = (aiPlayer == GameEngine.YELLOW) ? GameEngine.RED : GameEngine.YELLOW;
+        if (aiPlayer == GameEngine.YELLOW) {
+            opponentPlayer = GameEngine.RED;
+        } else {
+            opponentPlayer = GameEngine.YELLOW;
+        }
+        //(aiPlayer == GameEngine.YELLOW) ? GameEngine.RED : GameEngine.YELLOW;
         this.nodesExpanded = 0;
     }
 
@@ -48,7 +53,7 @@ public class AlphaBetaAgent {
                 centerCount++;
             }
         }
-        score += centerCount * 6;
+        score += centerCount * 5;
 
         for (int row = 0; row < GameEngine.ROWS; row++) {
             for (int col = 0; col <= GameEngine.COLS - 4; col++) {
@@ -111,11 +116,13 @@ public class AlphaBetaAgent {
             }
         }
         if (aiCount == 3 && emptyCount == 1) {
-            return 100;
+            return 200;
         } else if (aiCount == 2 && emptyCount == 2) {
-            return 10;
+            return 50;
         } else if (oppCount == 3 && emptyCount == 1) {
-            return -80;
+            return -200;
+        }else if (oppCount == 2 && emptyCount == 2) {
+            return -50;
         }
         return 0;
 
@@ -189,13 +196,15 @@ public class AlphaBetaAgent {
     public int getBestMove(int[][] board) {
         return getBestMove(board, this.maxDepth);
     }
-    public int getBestMove(int[][] board , int depth) {
+
+    public int getBestMove(int[][] board, int depth) {
+        nodesExpanded = 0;
         int bestScore = Integer.MIN_VALUE;
         int bestCol = -1;
         for (int col = 0; col < GameEngine.COLS; col++) {
             if (GameEngine.isValidMove(board, col)) {
                 if (GameEngine.dropPiece(board, col, aiPlayer)) {
-                    int score = alphaBeta(board,depth - 1, Integer.MIN_VALUE, Integer.MAX_VALUE, false);
+                    int score = alphaBeta(board, depth - 1, Integer.MIN_VALUE, Integer.MAX_VALUE, false);
                     UndoMove(board, col);
                     if (bestCol == -1 || score > bestScore) {
                         bestScore = score;
@@ -207,4 +216,4 @@ public class AlphaBetaAgent {
         return bestCol;
 
     }
-}
+} 
