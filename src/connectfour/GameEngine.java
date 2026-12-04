@@ -21,7 +21,13 @@ public class GameEngine {
     public static void displayBoard(int[][] board) {
         for (int row = 0; row < ROWS; row++) {
             for (int col = 0; col < COLS; col++) {
-                System.out.print(board[row][col] + " ");
+              if(board[row][col] == YELLOW){
+                System.out.print("Y ");
+              }else if(board[row][col] == RED){
+                System.out.print("R ");
+              }else{
+                System.out.print("0 ");
+              }
             }
             System.out.println();
         }
