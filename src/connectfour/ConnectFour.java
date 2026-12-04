@@ -1,9 +1,13 @@
 package connectfour;
+
 import java.util.Scanner;
 import java.util.InputMismatchException;
+
+
 public class ConnectFour {
 public static void main(String[] args) {
    Scanner in = new Scanner(System.in);
+
    System.out.println("Welcome to the Connect Four game!");
    System.out.println();
    System.out.println("1- Human vs AI");
@@ -36,7 +40,7 @@ public static void main(String[] args) {
         int player = GameEngine.YELLOW;
 
             System.out.println("You are Yellow (Y), the AI player is Red (R).");
-            displayBoard(board);
+            GameEngine.displayBoard(board);
 
             while(true){
                 int column;
@@ -62,7 +66,8 @@ public static void main(String[] args) {
                     continue;
                 }
                 System.out.println("-------------------------");
-                displayBoard(board);
+                GameEngine.displayBoard(board);
+
                 if(GameEngine.checkWin(board, player)){
                     if(player == GameEngine.YELLOW) {
                         System.out.println("You win!");
@@ -84,26 +89,14 @@ public static void main(String[] args) {
             } 
          }
 
-        public static void displayBoard(int[][] board){
-        for(int row = 0; row < GameEngine.ROWS; row++){
-            for(int col = 0; col < GameEngine.COLS; col++){
-                if(board[row][col] == GameEngine.YELLOW){
-                    System.out.print("Y ");
-                }else if(board[row][col] == GameEngine.RED){
-                    System.out.print("R ");
-                }else{
-                    System.out.print("0 ");
-                }
-            }
-            System.out.println();
-        }
-    }
+        
 
         public static void aiVSai(Scanner in) {
             System.out.println("Welcome to AI vs AI mode! ");
             System.out.println();
             System.out.println("1- Alpha-Beta");
             System.out.println("2- MCTS");
+
             int[] choices = new int[2];
             int[] settings = new int[2];
             String[] names = {"Yellow", "Red"};
@@ -153,7 +146,7 @@ public static void main(String[] args) {
              }
              int board [][] = GameEngine.initializeBoard();
              int player = GameEngine.YELLOW;
-             displayBoard(board);
+             GameEngine.displayBoard(board);
              int moves = 0;
              long startTime = System.nanoTime();
              while(true){
@@ -174,7 +167,7 @@ public static void main(String[] args) {
    
              System.out.println("-------------------------");
              System.out.println(names[index] + " chose column " + (col + 1));
-             displayBoard(board);
+             GameEngine.displayBoard(board);
 
              if(GameEngine.checkWin(board, player)){
                 System.out.println(names[index] + " wins! ");
