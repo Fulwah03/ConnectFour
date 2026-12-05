@@ -23,7 +23,6 @@ public class AlphaBetaAgent {
         } else {
             opponentPlayer = GameEngine.YELLOW;
         }
-        //(aiPlayer == GameEngine.YELLOW) ? GameEngine.RED : GameEngine.YELLOW;
         this.nodesExpanded = 0;
     }
 
